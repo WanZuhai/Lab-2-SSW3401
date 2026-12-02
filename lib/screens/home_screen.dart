@@ -1,5 +1,9 @@
 
 import 'package:flutter/material.dart';
+import '../app_info_list.dart';
+import '../app_search_box.dart';
+import '../widgets/ticket_view.dart';
+import '../widgets/hotel_view.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -15,6 +19,7 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+
                 // LOGO PLACEHOLDER
                 Container(
                   height: 50,
@@ -44,27 +49,8 @@ class HomeScreen extends StatelessWidget {
 
                 const SizedBox(height: 20),
 
-                // SEARCH BAR PLACEHOLDER
-                Container(
-                  height: 50,
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  alignment: Alignment.centerLeft,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.grey.shade300),
-                  ),
-                  child: Row(
-                    children: const [
-                      SizedBox(width: 10),
-                      Text(
-                        'SEARCH BAR',
-                        style: TextStyle(color: Colors.grey),
-                      ),
-                    ],
-                  ),
-                ),
+                // SEARCH BAR
+                const AppSearchBox(),
 
                 const SizedBox(height: 20),
 
@@ -88,9 +74,66 @@ class HomeScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(15),
                     image: const DecorationImage(
-                      image: AssetImage('assets/images/travel.jpg'),
+                      image: AssetImage(AppInfoList.travelImage),
                       fit: BoxFit.cover,
                     ),
+                  ),
+                ),
+
+                const SizedBox(height: 25),
+
+                // UPCOMING FLIGHTS
+                const Text(
+                  'Upcoming Flights',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 15),
+                const SizedBox(height: 30),
+
+// POPULAR HOTELS
+                const Text(
+                  'Popular Hotels',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 15),
+
+// HOTEL LIST
+                SizedBox(
+                  height: 230,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: AppInfoList.hotelList.length,
+                    itemBuilder: (context, index) {
+                      final hotel = AppInfoList.hotelList[index];
+
+                      return HotelView(hotel: hotel);
+                    },
+                  ),
+                ),
+
+                // TICKET LIST
+                SizedBox(
+                  height: 180,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: AppInfoList.ticketList.length,
+                    itemBuilder: (context, index) {
+                      final ticket =
+                      AppInfoList.ticketList[index];
+
+                      return SizedBox(
+                        width: 300,
+                        child: TicketView(ticket: ticket),
+                      );
+                    },
                   ),
                 ),
               ],

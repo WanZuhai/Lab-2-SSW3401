@@ -1,5 +1,7 @@
+
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
+import 'all_tickets_screen.dart';
 
 class BottomBar extends StatefulWidget {
   const BottomBar({super.key});
@@ -14,8 +16,11 @@ class _BottomBarState extends State<BottomBar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // SCREEN NAVIGATION
       body: selectedIndex == 0
           ? const HomeScreen()
+          : selectedIndex == 2
+          ? const AllTicketsScreen()
           : Center(
         child: Text(
           'Screen $selectedIndex',
@@ -23,6 +28,7 @@ class _BottomBarState extends State<BottomBar> {
         ),
       ),
 
+      // BOTTOM NAVIGATION BAR
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
 
