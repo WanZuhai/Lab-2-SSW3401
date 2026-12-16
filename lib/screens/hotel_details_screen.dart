@@ -107,7 +107,7 @@ class HotelDetailsScreen extends StatelessWidget {
                     const Text(
                       'Price per night',
                       style: TextStyle(
-                        color: Colors.grey,
+                        color: Colors.black,
                         fontSize: 15,
                       ),
                     ),

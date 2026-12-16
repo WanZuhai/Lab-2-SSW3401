@@ -127,7 +127,7 @@ class TicketDetailsScreen extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              color: Colors.grey,
+              color: Colors.black,
               fontSize: 15,
             ),
           ),

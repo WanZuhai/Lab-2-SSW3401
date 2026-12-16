@@ -1,5 +1,5 @@
+
 import 'package:flutter/material.dart';
-import '../app_info_list.dart';
 
 class TicketView extends StatelessWidget {
   final Map<String, dynamic> ticket;
@@ -34,22 +34,24 @@ class TicketView extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'KUL',
-                              style: TextStyle(
+                              ticket['from'],
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            SizedBox(height: 5),
+                            const SizedBox(height: 5),
                             Text(
-                              'Kuala Lumpur',
-                              style: TextStyle(color: Colors.white),
+                              ticket['fromCity'],
+                              style: const TextStyle(
+                                color: Colors.white,
+                              ),
                             ),
                           ],
                         ),
@@ -59,22 +61,24 @@ class TicketView extends StatelessWidget {
                         color: Colors.white,
                         size: 30,
                       ),
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              'SIN',
-                              style: TextStyle(
+                              ticket['to'],
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            SizedBox(height: 5),
+                            const SizedBox(height: 5),
                             Text(
-                              'Singapore',
-                              style: TextStyle(color: Colors.white),
+                              ticket['toCity'],
+                              style: const TextStyle(
+                                color: Colors.white,
+                              ),
                             ),
                           ],
                         ),
@@ -84,40 +88,46 @@ class TicketView extends StatelessWidget {
                 ),
 
                 // Bottom section
-                const Padding(
-                  padding: EdgeInsets.all(16),
+                Padding(
+                  padding: const EdgeInsets.all(16),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Flight'),
-                          SizedBox(height: 5),
+                          const Text('Flight'),
+                          const SizedBox(height: 5),
                           Text(
-                            'AK123',
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                            ticket['flightNumber'],
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
                       Column(
                         children: [
-                          Text('Seat'),
-                          SizedBox(height: 5),
+                          const Text('Seat'),
+                          const SizedBox(height: 5),
                           Text(
-                            '12A',
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                            ticket['seat'],
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Text('Date'),
-                          SizedBox(height: 5),
+                          const Text('Date'),
+                          const SizedBox(height: 5),
                           Text(
-                            '12 Dec',
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                            ticket['date'],
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
@@ -144,6 +154,7 @@ class TicketView extends StatelessWidget {
               ),
             ),
           ),
+
           Positioned(
             right: -10,
             top: 75,
@@ -164,3 +175,4 @@ class TicketView extends StatelessWidget {
     );
   }
 }
+

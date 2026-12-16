@@ -92,6 +92,24 @@ class HomeScreen extends StatelessWidget {
                 ),
 
                 const SizedBox(height: 15),
+
+                // TICKET LIST
+                SizedBox(
+                  height: 180,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: AppInfoList.ticketList.length,
+                    itemBuilder: (context, index) {
+                      final ticket = AppInfoList.ticketList[index];
+
+                      return SizedBox(
+                        width: 300,
+                        child: TicketView(ticket: ticket),
+                      );
+                    },
+                  ),
+                ),
+
                 const SizedBox(height: 30),
 
 // POPULAR HOTELS
@@ -115,24 +133,6 @@ class HomeScreen extends StatelessWidget {
                       final hotel = AppInfoList.hotelList[index];
 
                       return HotelView(hotel: hotel);
-                    },
-                  ),
-                ),
-
-                // TICKET LIST
-                SizedBox(
-                  height: 180,
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: AppInfoList.ticketList.length,
-                    itemBuilder: (context, index) {
-                      final ticket =
-                      AppInfoList.ticketList[index];
-
-                      return SizedBox(
-                        width: 300,
-                        child: TicketView(ticket: ticket),
-                      );
                     },
                   ),
                 ),
